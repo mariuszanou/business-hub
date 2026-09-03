@@ -1,0 +1,42 @@
+export const projects = [
+  {
+    id: 1,
+    name: "Website Redesign",
+    customerId: 1,
+    status: "active",
+    progress: 72,
+    budget: 12500,
+  },
+  {
+    id: 2,
+    name: "Mobile Application",
+    customerId: 2,
+    status: "review",
+    progress: 91,
+    budget: 24000,
+  },
+  {
+    id: 3,
+    name: "Analytics Dashboard",
+    customerId: 3,
+    status: "active",
+    progress: 48,
+    budget: 18500,
+  },
+  {
+    id: 4,
+    name: "E-Commerce Platform",
+    customerId: 5,
+    status: "active",
+    progress: 64,
+    budget: 32000,
+  },
+  {
+    id: 5,
+    name: "Internal CRM",
+    customerId: 6,
+    status: "completed",
+    progress: 100,
+    budget: 15800,
+  },
+];

@@ -1,0 +1,47 @@
+export function ProjectCard({ project, customer }) {
+  return (
+    <article className="project-card">
+      <div className="project-card__header">
+        <div>
+          <h3 className="project-card__title">{project.name}</h3>
+
+          <p className="project-card__customer">
+            {customer?.name ?? "Unknown customer"}
+          </p>
+        </div>
+
+        <span
+          className={`project-card__status project-card__status--${project.status}`}
+        >
+          {project.status}
+        </span>
+      </div>
+
+      <div className="project-card__progress">
+        <div className="project-card__progress-header">
+          <span>Progress</span>
+
+          <span>{project.progress}%</span>
+        </div>
+
+        <div
+          className="project-card__progress-track"
+          aria-label={`Project ${project.progress}% complete`}
+        >
+          <div
+            className="project-card__progress-bar"
+            style={{
+              width: `${project.progress}%`,
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="project-card__footer">
+        <span>Budget</span>
+
+        <strong>${project.budget.toLocaleString()}</strong>
+      </div>
+    </article>
+  );
+}

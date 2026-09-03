@@ -1,0 +1,58 @@
+export const tasks = [
+  {
+    id: 1,
+    title: "Finalize homepage design",
+    projectId: 1,
+    status: "in-progress",
+    priority: "high",
+  },
+  {
+    id: 2,
+    title: "Review mobile navigation",
+    projectId: 2,
+    status: "todo",
+    priority: "medium",
+  },
+  {
+    id: 3,
+    title: "Create analytics widgets",
+    projectId: 3,
+    status: "in-progress",
+    priority: "high",
+  },
+  {
+    id: 4,
+    title: "Test checkout workflow",
+    projectId: 4,
+    status: "todo",
+    priority: "high",
+  },
+  {
+    id: 5,
+    title: "Deploy CRM updates",
+    projectId: 5,
+    status: "completed",
+    priority: "medium",
+  },
+  {
+    id: 6,
+    title: "Optimize database queries",
+    projectId: 3,
+    status: "todo",
+    priority: "low",
+  },
+  {
+    id: 7,
+    title: "Update customer documentation",
+    projectId: 1,
+    status: "completed",
+    priority: "low",
+  },
+  {
+    id: 8,
+    title: "Prepare project presentation",
+    projectId: 2,
+    status: "in-progress",
+    priority: "medium",
+  },
+];
