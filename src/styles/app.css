@@ -114,6 +114,20 @@
   justify-content: center;
 }
 
+.sidebar__link--active {
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  font-weight: 600;
+}
+
+.sidebar__link--active:hover {
+  background: #eff6ff;
+
+  color: #2563eb;
+}
+
 /* =========================
    Content
 ========================= */
