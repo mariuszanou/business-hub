@@ -5,6 +5,10 @@ import { tasks } from "../data/tasks.js";
 import { StatCard } from "../components/business/StatCard.jsx";
 import { ProjectCard } from "../components/business/ProjectCard.jsx";
 
+import { activities } from "../data/activity.js";
+
+import { ActivityItem } from "../components/business/ActivityItem.jsx";
+
 export function Dashboard() {
   const activeCustomers = customers.filter(
     (customer) => customer.status === "active",
@@ -22,6 +26,8 @@ export function Dashboard() {
   );
 
   const recentProjects = projects.slice(0, 4);
+
+  const recentActivity = activities.slice(0, 5);
 
   return (
     <section className="dashboard">
@@ -57,31 +63,49 @@ export function Dashboard() {
         />
       </div>
 
-      <section className="dashboard__section">
-        <div className="dashboard__section-header">
-          <div>
-            <h2>Recent Projects</h2>
+      <div className="dashboard__columns">
+        <section className="dashboard__section">
+          <div className="dashboard__section-header">
+            <div>
+              <h2>Recent Projects</h2>
 
-            <p>An overview of your latest projects.</p>
+              <p>An overview of your latest projects.</p>
+            </div>
           </div>
-        </div>
 
-        <div className="dashboard__projects">
-          {recentProjects.map((project) => {
-            const customer = customers.find(
-              (customer) => customer.id === project.customerId,
-            );
+          <div className="dashboard__projects">
+            {recentProjects.map((project) => {
+              const customer = customers.find(
+                (customer) => customer.id === project.customerId,
+              );
 
-            return (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                customer={customer}
-              />
-            );
-          })}
-        </div>
-      </section>
+              return (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  customer={customer}
+                />
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="dashboard__section">
+          <div className="dashboard__section-header">
+            <div>
+              <h2>Recent Activity</h2>
+
+              <p>Latest updates across your business.</p>
+            </div>
+          </div>
+
+          <div className="dashboard__activity">
+            {recentActivity.map((activity) => (
+              <ActivityItem key={activity.id} activity={activity} />
+            ))}
+          </div>
+        </section>
+      </div>
     </section>
   );
 }
