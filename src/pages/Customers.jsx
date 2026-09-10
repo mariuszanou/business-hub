@@ -5,6 +5,8 @@ import { customers } from "../data/customers.js";
 import { CustomerCard } from "../components/business/CustomerCard.jsx";
 import { CustomerForm } from "../components/business/CustomerForm.jsx";
 
+import { Modal } from "../../../pureui-react/src/components/Modal/Modal.jsx";
+
 export function Customers() {
   const [customerList, setCustomerList] = useState(customers);
 
@@ -15,6 +17,8 @@ export function Customers() {
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   const [editingCustomer, setEditingCustomer] = useState(null);
+
+  const [deletingCustomer, setDeletingCustomer] = useState(null);
 
   const filteredCustomers = customerList.filter((customer) => {
     const search = searchTerm.trim().toLowerCase();
@@ -49,6 +53,18 @@ export function Customers() {
     );
 
     setEditingCustomer(null);
+  }
+
+  function handleDeleteCustomer() {
+    if (!deletingCustomer) {
+      return;
+    }
+
+    setCustomerList((current) =>
+      current.filter((customer) => customer.id !== deletingCustomer.id),
+    );
+
+    setDeletingCustomer(null);
   }
 
   return (
@@ -110,6 +126,7 @@ export function Customers() {
               key={customer.id}
               customer={customer}
               onEdit={setEditingCustomer}
+              onDelete={setDeletingCustomer}
             />
           ))}
         </div>
@@ -121,7 +138,7 @@ export function Customers() {
         </div>
       )}
 
-      {isFormOpen && (
+      {/* {isFormOpen && (
         <div
           className="customer-form__backdrop"
           onMouseDown={(event) => {
@@ -135,9 +152,21 @@ export function Customers() {
             onCancel={() => setIsFormOpen(false)}
           />
         </div>
-      )}
+      )} */}
 
-      {editingCustomer && (
+      <Modal
+        isOpen={isFormOpen}
+        onClose={() => setIsFormOpen(false)}
+        title="Add Customer"
+        description="Add a new customer to your business."
+      >
+        <CustomerForm
+          onSubmit={handleAddCustomer}
+          onCancel={() => setIsFormOpen(false)}
+        />
+      </Modal>
+
+      {/* {editingCustomer && (
         <div
           className="customer-form__backdrop"
           onMouseDown={(event) => {
@@ -152,7 +181,108 @@ export function Customers() {
             onCancel={() => setEditingCustomer(null)}
           />
         </div>
-      )}
+      )} */}
+
+      <Modal
+        isOpen={Boolean(editingCustomer)}
+        onClose={() => setEditingCustomer(null)}
+        title="Edit Customer"
+        description="Update the customer's information."
+      >
+        {editingCustomer && (
+          <CustomerForm
+            customer={editingCustomer}
+            onSubmit={handleEditCustomer}
+            onCancel={() => setEditingCustomer(null)}
+          />
+        )}
+      </Modal>
+
+      {/* {deletingCustomer && (
+        <div
+          className="customer-form__backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setDeletingCustomer(null);
+            }
+          }}
+        >
+          <div className="delete-confirmation">
+            <div className="delete-confirmation__header">
+              <h2>Delete Customer?</h2>
+
+              <button
+                type="button"
+                className="customer-form__close"
+                onClick={() => setDeletingCustomer(null)}
+                aria-label="Close confirmation"
+              >
+                ×
+              </button>
+            </div>
+
+            <p>
+              Are you sure you want to delete{" "}
+              <strong>{deletingCustomer.name}</strong>?
+            </p>
+
+            <p>This action cannot be undone.</p>
+
+            <div className="delete-confirmation__actions">
+              <button
+                type="button"
+                className="customer-form__cancel"
+                onClick={() => setDeletingCustomer(null)}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="delete-confirmation__delete"
+                onClick={handleDeleteCustomer}
+              >
+                Delete Customer
+              </button>
+            </div>
+          </div>
+        </div>
+      )} */}
+
+      <Modal
+        isOpen={Boolean(deletingCustomer)}
+        onClose={() => setDeletingCustomer(null)}
+        title="Delete Customer?"
+        description={
+          deletingCustomer
+            ? `Are you sure you want to delete ${deletingCustomer.name}? This action cannot be undone.`
+            : undefined
+        }
+        footer={
+          <>
+            <button
+              type="button"
+              className="customer-form__cancel"
+              onClick={() => setDeletingCustomer(null)}
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              className="delete-confirmation__delete"
+              onClick={handleDeleteCustomer}
+            >
+              Delete Customer
+            </button>
+          </>
+        }
+      >
+        <p>
+          This will permanently remove the customer from the current customer
+          list.
+        </p>
+      </Modal>
     </section>
   );
 }

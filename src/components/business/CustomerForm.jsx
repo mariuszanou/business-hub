@@ -1,15 +1,15 @@
 import { useState } from "react";
 
-export function CustomerForm({ customer, onSubmit, onCancel }) {
-  function createInitialForm(customer) {
-    return {
-      name: customer?.name ?? "",
-      contact: customer?.contact ?? "",
-      email: customer?.email ?? "",
-      status: customer?.status ?? "active",
-    };
-  }
+function createInitialForm(customer) {
+  return {
+    name: customer?.name ?? "",
+    contact: customer?.contact ?? "",
+    email: customer?.email ?? "",
+    status: customer?.status ?? "active",
+  };
+}
 
+export function CustomerForm({ customer, onSubmit, onCancel }) {
   const [form, setForm] = useState(() => createInitialForm(customer));
 
   function handleChange(event) {
@@ -35,29 +35,10 @@ export function CustomerForm({ customer, onSubmit, onCancel }) {
       contact: form.contact.trim(),
       email: form.email.trim(),
     });
-
-    setForm(createInitialForm(customer));
   }
 
   return (
     <form className="customer-form" onSubmit={handleSubmit}>
-      <div className="customer-form__header">
-        <div>
-          <h2>{customer ? "Edit Customer" : "Add Customer"}</h2>
-
-          <p>Add a new customer to your business.</p>
-        </div>
-
-        <button
-          type="button"
-          className="customer-form__close"
-          onClick={onCancel}
-          aria-label="Close form"
-        >
-          ×
-        </button>
-      </div>
-
       <div className="customer-form__fields">
         <div className="customer-form__field">
           <label htmlFor="customer-name">Company name</label>
@@ -111,6 +92,7 @@ export function CustomerForm({ customer, onSubmit, onCancel }) {
             onChange={handleChange}
           >
             <option value="active">Active</option>
+
             <option value="inactive">Inactive</option>
           </select>
         </div>

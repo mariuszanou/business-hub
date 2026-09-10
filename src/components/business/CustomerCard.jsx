@@ -1,4 +1,4 @@
-export function CustomerCard({ customer, onEdit }) {
+export function CustomerCard({ customer, onEdit, onDelete }) {
   return (
     <article className="customer-card">
       <div className="customer-card__avatar">{customer.name.charAt(0)}</div>
@@ -25,6 +25,10 @@ export function CustomerCard({ customer, onEdit }) {
         <div className="customer-card__actions">
           <button type="button" onClick={() => onEdit(customer)}>
             Edit
+          </button>
+
+          <button type="button" onClick={() => onDelete(customer)}>
+            Delete
           </button>
         </div>
       </div>
