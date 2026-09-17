@@ -1,14 +1,19 @@
 import { useState } from "react";
 
+import { Modal } from "../../../pureui-react/src/components/Modal/Modal.jsx";
 import { projects } from "../data/projects";
 import { customers } from "../data/customers";
 import { ProjectCard } from "../components/business/ProjectCard";
+import { ProjectForm } from "../components/business/ProjectForm";
 
 export function Projects() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [projectList, setProjectList] = useState(projects);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingProject, setEditingProject] = useState(null);
 
-  const filteredProjects = projects.filter((project) => {
+  const filteredProjects = projectList.filter((project) => {
     const customer = customers.find(
       (customer) => customer.id === project.customerId,
     );
@@ -25,6 +30,38 @@ export function Projects() {
     return matchesSearch && matchesStatus;
   });
 
+  function handleAddProject(project) {
+    const newProject = {
+      ...project,
+      id: Date.now(),
+    };
+
+    setProjectList((current) => [...current, newProject]);
+
+    setIsFormOpen(false);
+  }
+
+  function handleEditProject(project) {
+    setEditingProject(project);
+    setIsFormOpen(true);
+  }
+
+  function handleUpdateProject(updatedProject) {
+    setProjectList((current) =>
+      current.map((project) =>
+        project.id === editingProject.id
+          ? {
+              ...updatedProject,
+              id: editingProject.id,
+            }
+          : project,
+      ),
+    );
+
+    setEditingProject(null);
+    setIsFormOpen(false);
+  }
+
   return (
     <section className="projects-page">
       <div className="projects-page__header">
@@ -33,6 +70,10 @@ export function Projects() {
           <p>Manage active and completed projects.</p>
         </div>
       </div>
+
+      <button type="button" onClick={() => setIsFormOpen(true)}>
+        Add Project
+      </button>
 
       <div className="projects-page__filters">
         <input
@@ -65,6 +106,7 @@ export function Projects() {
                 key={project.id}
                 project={project}
                 customer={customer}
+                onEdit={handleEditProject}
               />
             );
           })}
@@ -75,6 +117,31 @@ export function Projects() {
           <p>Try adjusting your search or status filter.</p>
         </div>
       )}
+
+      <Modal
+        isOpen={isFormOpen}
+        onClose={() => {
+          setIsFormOpen(false);
+          setEditingProject(null);
+        }}
+        title={editingProject ? "Edit Project" : "Add Project"}
+        description={
+          editingProject
+            ? "Update the project details."
+            : "Create a new project for your business."
+        }
+      >
+        <ProjectForm
+          key={editingProject ? editingProject.id : "add-project"}
+          project={editingProject}
+          customers={customers}
+          onSubmit={editingProject ? handleUpdateProject : handleAddProject}
+          onCancel={() => {
+            setIsFormOpen(false);
+            setEditingProject(null);
+          }}
+        />
+      </Modal>
     </section>
   );
 }
