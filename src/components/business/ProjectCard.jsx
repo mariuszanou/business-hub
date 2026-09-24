@@ -1,4 +1,4 @@
-export function ProjectCard({ project, customer, onEdit, onDelete }) {
+export function ProjectCard({ project, customer, onEdit, onDelete, onView }) {
   return (
     <article className="project-card">
       <div className="project-card__header">
@@ -41,8 +41,14 @@ export function ProjectCard({ project, customer, onEdit, onDelete }) {
         <strong>${project.budget.toLocaleString()}</strong>
       </div>
 
-      {(onEdit || onDelete) && (
+      {(onView || onEdit || onDelete) && (
         <div className="project-card__actions">
+          {onView && (
+            <button type="button" onClick={() => onView(project)}>
+              View Details
+            </button>
+          )}
+
           {onEdit && (
             <button type="button" onClick={() => onEdit(project)}>
               Edit

@@ -1,15 +1,15 @@
 import { useState } from "react";
 
 import { Modal } from "../../../pureui-react/src/components/Modal/Modal.jsx";
-import { projects } from "../data/projects";
+// import { projects } from "../data/projects";
 import { customers } from "../data/customers";
 import { ProjectCard } from "../components/business/ProjectCard";
 import { ProjectForm } from "../components/business/ProjectForm";
 
-export function Projects() {
+export function Projects({ projectList, setProjectList, onViewProject }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [projectList, setProjectList] = useState(projects);
+  // const [projectList, setProjectList] = useState(projects);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
   const [deletingProject, setDeletingProject] = useState(null);
@@ -121,6 +121,7 @@ export function Projects() {
                 customer={customer}
                 onEdit={handleEditProject}
                 onDelete={handleDeleteProject}
+                onView={onViewProject}
               />
             );
           })}

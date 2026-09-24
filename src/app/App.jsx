@@ -9,8 +9,15 @@ import { Tasks } from "../pages/Tasks.jsx";
 import { Reports } from "../pages/Reports.jsx";
 import { Settings } from "../pages/Settings.jsx";
 
+import { projects } from "../data/projects.js";
+
+import { ProjectDetails } from "../pages/ProjectDetails.jsx";
+import { customers } from "../data/customers.js";
+
 export function App() {
   const [activePage, setActivePage] = useState("dashboard");
+  const [projectList, setProjectList] = useState(projects);
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
 
   function renderPage() {
     switch (activePage) {
@@ -18,13 +25,43 @@ export function App() {
         return <Customers />;
 
       case "projects":
-        return <Projects />;
+        return (
+          <Projects
+            projectList={projectList}
+            setProjectList={setProjectList}
+            onViewProject={(project) => {
+              setSelectedProjectId(project.id);
+              setActivePage("project-details");
+            }}
+          />
+        );
 
       case "tasks":
         return <Tasks />;
 
       case "reports":
         return <Reports />;
+
+      case "project-details": {
+        const selectedProject = projectList.find(
+          (project) => project.id === selectedProjectId,
+        );
+
+        const customer = customers.find(
+          (customer) => customer.id === selectedProject?.customerId,
+        );
+
+        return (
+          <ProjectDetails
+            project={selectedProject}
+            customer={customer}
+            onBack={() => {
+              setSelectedProjectId(null);
+              setActivePage("projects");
+            }}
+          />
+        );
+      }
 
       case "settings":
         return <Settings />;
