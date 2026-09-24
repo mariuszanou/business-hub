@@ -12,6 +12,7 @@ export function Projects() {
   const [projectList, setProjectList] = useState(projects);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
+  const [deletingProject, setDeletingProject] = useState(null);
 
   const filteredProjects = projectList.filter((project) => {
     const customer = customers.find(
@@ -44,6 +45,18 @@ export function Projects() {
   function handleEditProject(project) {
     setEditingProject(project);
     setIsFormOpen(true);
+  }
+
+  function handleDeleteProject(project) {
+    setDeletingProject(project);
+  }
+
+  function confirmDeleteProject() {
+    setProjectList((current) =>
+      current.filter((project) => project.id !== deletingProject.id),
+    );
+
+    setDeletingProject(null);
   }
 
   function handleUpdateProject(updatedProject) {
@@ -107,6 +120,7 @@ export function Projects() {
                 project={project}
                 customer={customer}
                 onEdit={handleEditProject}
+                onDelete={handleDeleteProject}
               />
             );
           })}
@@ -141,6 +155,30 @@ export function Projects() {
             setEditingProject(null);
           }}
         />
+      </Modal>
+
+      <Modal
+        isOpen={Boolean(deletingProject)}
+        onClose={() => setDeletingProject(null)}
+        title="Delete Project"
+        description="This action cannot be undone."
+      >
+        <div className="delete-confirmation">
+          <p>
+            Are you sure you want to delete{" "}
+            <strong>{deletingProject?.name}</strong>?
+          </p>
+
+          <div className="delete-confirmation__actions">
+            <button type="button" onClick={() => setDeletingProject(null)}>
+              Cancel
+            </button>
+
+            <button type="button" onClick={confirmDeleteProject}>
+              Delete
+            </button>
+          </div>
+        </div>
       </Modal>
     </section>
   );
