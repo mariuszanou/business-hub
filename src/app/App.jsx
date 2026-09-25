@@ -14,10 +14,13 @@ import { projects } from "../data/projects.js";
 import { ProjectDetails } from "../pages/ProjectDetails.jsx";
 import { customers } from "../data/customers.js";
 
+import { tasks } from "../data/tasks.js";
+
 export function App() {
   const [activePage, setActivePage] = useState("dashboard");
   const [projectList, setProjectList] = useState(projects);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [taskList, setTaskList] = useState(tasks);
 
   function renderPage() {
     switch (activePage) {
@@ -37,7 +40,13 @@ export function App() {
         );
 
       case "tasks":
-        return <Tasks />;
+        return (
+          <Tasks
+            taskList={taskList}
+            setTaskList={setTaskList}
+            projectList={projectList}
+          />
+        );
 
       case "reports":
         return <Reports />;
