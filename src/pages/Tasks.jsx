@@ -5,6 +5,8 @@ import { TaskForm } from "../components/business/TaskForm";
 
 export function Tasks({ taskList, setTaskList, projectList }) {
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingTask, setEditingTask] = useState(null);
+  const [deletingTask, setDeletingTask] = useState(null);
 
   function handleAddTask(task) {
     const newTask = {
@@ -15,6 +17,36 @@ export function Tasks({ taskList, setTaskList, projectList }) {
     setTaskList((current) => [...current, newTask]);
 
     setIsFormOpen(false);
+  }
+
+  function handleEditTask(task) {
+    setEditingTask(task);
+    setIsFormOpen(true);
+  }
+
+  function handleUpdateTask(updatedTask) {
+    setTaskList((current) =>
+      current.map((task) =>
+        task.id === editingTask.id
+          ? { ...updatedTask, id: editingTask.id }
+          : task,
+      ),
+    );
+
+    setEditingTask(null);
+    setIsFormOpen(false);
+  }
+
+  function handleDeleteTask(task) {
+    setDeletingTask(task);
+  }
+
+  function confirmDeleteTask() {
+    setTaskList((current) =>
+      current.filter((task) => task.id !== deletingTask.id),
+    );
+
+    setDeletingTask(null);
   }
 
   return (
@@ -58,6 +90,13 @@ export function Tasks({ taskList, setTaskList, projectList }) {
                 >
                   {task.priority} priority
                 </span>
+
+                <button type="button" onClick={() => handleEditTask(task)}>
+                  Edit
+                </button>
+                <button type="button" onClick={() => handleDeleteTask(task)}>
+                  Delete
+                </button>
               </div>
             </article>
           );
@@ -66,16 +105,60 @@ export function Tasks({ taskList, setTaskList, projectList }) {
 
       <Modal
         isOpen={isFormOpen}
-        onClose={() => setIsFormOpen(false)}
-        title="Add Task"
-        description="Create a task and assign it to a project."
+        onClose={() => {
+          setIsFormOpen(false);
+          setEditingTask(null);
+        }}
+        title={editingTask ? "Edit Task" : "Add Task"}
+        description={
+          editingTask
+            ? "Update the task details."
+            : "Create a task and assign it to a project."
+        }
       >
         <TaskForm
-          key={isFormOpen ? "task-form-open" : "task-form-closed"}
+          key={
+            isFormOpen
+              ? editingTask
+                ? `edit-${editingTask.id}`
+                : "add-task-open"
+              : "task-form-closed"
+          }
+          task={editingTask}
           projects={projectList}
-          onSubmit={handleAddTask}
-          onCancel={() => setIsFormOpen(false)}
+          onSubmit={editingTask ? handleUpdateTask : handleAddTask}
+          onCancel={() => {
+            setIsFormOpen(false);
+            setEditingTask(null);
+          }}
         />
+      </Modal>
+
+      <Modal
+        isOpen={Boolean(deletingTask)}
+        onClose={() => setDeletingTask(null)}
+        title="Delete Task?"
+        description="Are you sure you want to delete this task?"
+      >
+        {deletingTask && (
+          <div className="task-delete">
+            <p>You are about to delete:</p>
+
+            <strong>{deletingTask.title}</strong>
+
+            <p>This action cannot be undone.</p>
+
+            <div className="task-form__actions">
+              <button type="button" onClick={() => setDeletingTask(null)}>
+                Cancel
+              </button>
+
+              <button type="button" onClick={confirmDeleteTask}>
+                Delete Task
+              </button>
+            </div>
+          </div>
+        )}
       </Modal>
     </section>
   );

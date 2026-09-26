@@ -1,21 +1,21 @@
 import { useState } from "react";
 
-function createInitialForm() {
+function createInitialForm(task) {
   return {
-    title: "",
-    projectId: "",
-    status: "todo",
-    priority: "medium",
+    title: task?.title ?? "",
+    projectId: task?.projectId ?? "",
+    status: task?.status ?? "todo",
+    priority: task?.priority ?? "medium",
   };
 }
 
-export function TaskForm({ projects, onSubmit, onCancel }) {
-  const [form, setForm] = useState(createInitialForm);
+export function TaskForm({ task, projects, onSubmit, onCancel }) {
+  const [formData, setFormData] = useState(() => createInitialForm(task));
 
   function handleChange(event) {
     const { name, value } = event.target;
 
-    setForm((current) => ({
+    setFormData((current) => ({
       ...current,
       [name]: value,
     }));
@@ -25,8 +25,8 @@ export function TaskForm({ projects, onSubmit, onCancel }) {
     event.preventDefault();
 
     onSubmit({
-      ...form,
-      projectId: Number(form.projectId),
+      ...formData,
+      projectId: Number(formData.projectId),
     });
   }
 
@@ -39,7 +39,7 @@ export function TaskForm({ projects, onSubmit, onCancel }) {
           id="task-title"
           name="title"
           type="text"
-          value={form.title}
+          value={formData.title}
           onChange={handleChange}
           placeholder="Enter task title"
           required
@@ -52,7 +52,7 @@ export function TaskForm({ projects, onSubmit, onCancel }) {
         <select
           id="task-project"
           name="projectId"
-          value={form.projectId}
+          value={formData.projectId}
           onChange={handleChange}
           required
         >
@@ -72,7 +72,7 @@ export function TaskForm({ projects, onSubmit, onCancel }) {
         <select
           id="task-status"
           name="status"
-          value={form.status}
+          value={formData.status}
           onChange={handleChange}
         >
           <option value="todo">To Do</option>
@@ -87,7 +87,7 @@ export function TaskForm({ projects, onSubmit, onCancel }) {
         <select
           id="task-priority"
           name="priority"
-          value={form.priority}
+          value={formData.priority}
           onChange={handleChange}
         >
           <option value="low">Low</option>
@@ -101,7 +101,7 @@ export function TaskForm({ projects, onSubmit, onCancel }) {
           Cancel
         </button>
 
-        <button type="submit">Add Task</button>
+        <button type="submit">{task ? "Update Task" : "Add Task"}</button>
       </div>
     </form>
   );
