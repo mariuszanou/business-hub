@@ -49,7 +49,7 @@ export function App() {
         );
 
       case "reports":
-        return <Reports />;
+        return <Reports projectList={projectList} taskList={taskList} />;
 
       case "project-details": {
         const selectedProject = projectList.find(
