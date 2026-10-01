@@ -64,6 +64,7 @@ export function App() {
           <ProjectDetails
             project={selectedProject}
             customer={customer}
+            taskList={taskList}
             onBack={() => {
               setSelectedProjectId(null);
               setActivePage("projects");

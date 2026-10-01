@@ -1,4 +1,4 @@
-export function ProjectDetails({ project, customer, onBack }) {
+export function ProjectDetails({ project, customer, taskList, onBack }) {
   if (!project) {
     return (
       <section className="project-details-page">
@@ -12,6 +12,8 @@ export function ProjectDetails({ project, customer, onBack }) {
       </section>
     );
   }
+
+  const relatedTasks = taskList.filter((task) => task.projectId === project.id);
 
   return (
     <section className="project-details-page">
@@ -82,7 +84,21 @@ export function ProjectDetails({ project, customer, onBack }) {
         <article className="project-details-page__card">
           <h2>Related Tasks</h2>
 
-          <p>Tasks associated with this project will appear here.</p>
+          {relatedTasks.length > 0 ? (
+            <div className="project-details-page__tasks">
+              {relatedTasks.map((task) => (
+                <div className="project-details-page__task" key={task.id}>
+                  <h3>{task.title}</h3>
+
+                  <p>Status: {task.status}</p>
+
+                  <p>Priority: {task.priority}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p>No tasks are currently associated with this project.</p>
+          )}
         </article>
       </div>
     </section>

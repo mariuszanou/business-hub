@@ -153,7 +153,6 @@
 .header__content {
   display: flex;
   align-items: center;
-  justify-content: space-between;
 
   gap: 1rem;
 }
@@ -172,57 +171,6 @@
   font-size: 1.5rem;
 
   color: #111827;
-}
-
-.header__actions {
-  display: flex;
-  align-items: center;
-
-  gap: 1rem;
-}
-
-.header__notification,
-.header__profile {
-  border: 0;
-
-  background: transparent;
-
-  cursor: pointer;
-}
-
-.header__notification {
-  font-size: 1.25rem;
-}
-
-.header__profile {
-  display: flex;
-  align-items: center;
-
-  gap: 0.625rem;
-}
-
-.header__avatar {
-  width: 2.25rem;
-  height: 2.25rem;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 50%;
-
-  background: #e5e7eb;
-
-  color: #374151;
-
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.header__profile-name {
-  color: #374151;
-
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 
 /* =========================
@@ -1515,5 +1463,28 @@
 .settings-form__success {
   margin: 0;
   color: #15803d;
+  font-size: 14px;
+}
+
+.project-details-page__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-details-page__task {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.project-details-page__task h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.project-details-page__task p {
+  margin: 4px 0;
+  color: #6b7280;
   font-size: 14px;
 }

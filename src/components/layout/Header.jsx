@@ -18,22 +18,6 @@ export function Header({ activePage }) {
 
           <h2 className="header__title">{title}</h2>
         </div>
-
-        <div className="header__actions">
-          <button
-            type="button"
-            className="header__notification"
-            aria-label="Notifications"
-          >
-            <i className="ri-notification-4-line"></i>
-          </button>
-
-          <button type="button" className="header__profile">
-            <span className="header__avatar">MZ</span>
-
-            <span className="header__profile-name">Marius</span>
-          </button>
-        </div>
       </div>
     </header>
   );
