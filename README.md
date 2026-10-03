@@ -2,7 +2,7 @@
 
 BusinessHub is a lightweight business management dashboard built with React and Vite. It provides a simple interface for managing customers, projects, tasks, reports, and basic profile settings.
 
-The project was built as a portfolio project to practice React fundamentals, component design, state management, reusable forms, and working with derived data.
+The project was built as a portfolio project to practice React fundamentals, component design, state management, reusable forms, and working with derived data. Visually, it shares the same dark industrial design system as the rest of my portfolio — dark surfaces, a chartreuse accent, and Syne/DM Mono typography — rather than existing as a one-off style.
 
 ## Features
 
@@ -15,6 +15,8 @@ The project was built as a portfolio project to practice React fundamentals, com
 
 - View customer information
 - Browse customers within the dashboard
+- Search by name, contact, or email
+- Filter by status
 
 ### Projects
 
@@ -64,7 +66,7 @@ The project was built as a portfolio project to practice React fundamentals, com
 
 ### PureUI-React
 
-BusinessHub uses components from **PureUI-React**, a custom React UI component library developed as a separate portfolio project.
+BusinessHub uses components from **PureUI-React**, a custom React UI component library developed as a separate portfolio project. Right now that means `Modal` — every create/edit/delete flow in Customers, Projects, and Tasks is a PureUI dialog (focus-trapped, closes on `Escape`, restores focus to whatever opened it) rather than a hand-rolled one.
 
 PureUI-React is currently located alongside BusinessHub within the same portfolio directory and is imported directly from its source code.
 
@@ -75,6 +77,12 @@ import { Modal } from "../../../pureui-react/src/components/Modal/Modal.jsx";
 ```
 
 Because of this local relationship, PureUI-React is not currently installed as an npm package dependency.
+
+### Styling
+
+BusinessHub's own `app.css` is built on PureUI-React's shared token layer rather than a separate palette — `--bg`, `--surface`, `--border`, `--text`, `--accent`, and the rest are the same custom properties PureUI's components (like `Modal`) already expect. That's what keeps the two visually consistent even though BusinessHub's layout — sidebar, stat cards, data tables — is nothing like PureUI's own component-demo page.
+
+Interactive buttons across the app (form actions, card actions, delete confirmations) use PureUI's shared `buttons.css` (`.btn`, `.btn-primary`, `.btn-danger`, etc.) instead of one-off button styles, so a `.btn-primary` here looks and behaves exactly like one in PureUI's own demo.
 
 ## Getting Started
 
@@ -156,10 +164,11 @@ The application uses a simple React architecture with application state managed 
 
 ```text
 src/
+├── app/
+├   ├── App.jsx
 ├── components/
 ├── data/
 ├── pages/
-├── App.jsx
 └── ...
 ```
 
@@ -216,6 +225,7 @@ Building BusinessHub provided practice with several React and JavaScript concept
 - CRUD operations with `map()` and `filter()`
 - Derived data and calculated metrics
 - Working with reusable UI components
+- Consuming a separate component library (PureUI-React) directly from source, including how its CSS custom properties need to be defined by the consuming app
 - Organizing a multi-page React application without adding unnecessary dependencies
 
 ## Project Scope
@@ -240,6 +250,7 @@ Possible future improvements include:
 - Production-grade error handling
 - Improved accessibility
 - Expanded responsive design
+- Packaging PureUI-React as an installable dependency instead of a relative source import
 
 ## Author
 
