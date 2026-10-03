@@ -1,134 +1,248 @@
 # BusinessHub
 
-A lightweight business management dashboard built with React and Vite.
+BusinessHub is a lightweight business management dashboard built with React and Vite. It provides a simple interface for managing customers, projects, tasks, reports, and basic profile settings.
 
-BusinessHub provides a centralized interface for managing customers, projects, and tasks. It includes project details, task tracking, business reports, and profile settings—all wrapped in a clean, responsive dashboard.
-
-This project was built to practice modern React development, component reusability, state management, and building interactive user interfaces.
+The project was built as a portfolio project to practice React fundamentals, component design, state management, reusable forms, and working with derived data.
 
 ## Features
 
 ### Dashboard
 
-- Centralized application layout with sidebar navigation.
-- Page-specific header titles.
-- Dedicated sections for business management.
+- Business overview
+- High-level project and task information
 
 ### Customers
 
-- Customer management page.
+- View customer information
+- Browse customers within the dashboard
 
 ### Projects
 
-- Create, view, edit, and delete projects.
-- Search and filter projects.
-- Reusable project cards and forms.
-- View detailed project information, including customer, status, budget, and progress.
-- View tasks associated with each project.
+- View project information
+- Create projects
+- Edit projects
+- Delete projects
+- Search projects
+- Filter projects by status
+- View individual project details
+- View tasks associated with a project
 
 ### Tasks
 
-- Create, view, edit, and delete tasks.
-- Assign tasks to projects.
-- Track task status and priority.
-- View related project information.
+- View tasks
+- Create tasks
+- Edit tasks
+- Delete tasks
+- Assign tasks to projects
+- Set task status
+- Set task priority
 
 ### Reports
 
-- Overview of total projects and tasks.
-- Completed and in-progress task counts.
-- Overall task completion rate.
-- Task breakdown by project.
-- Report data updates automatically when projects or tasks change.
+- Total project count
+- Total task count
+- Completed task count
+- In-progress task count
+- Task completion percentage
+- Tasks grouped by project
 
 ### Settings
 
-- Edit profile name and email.
-- Basic form validation.
-- Save confirmation feedback.
+- Edit profile name
+- Edit email address
+- Basic form validation
+- Save changes feedback
 
 ## Tech Stack
 
-- **React** — Component-based user interface.
-- **Vite** — Development server and build tooling.
-- **JavaScript (ES6+)** — Application logic.
-- **CSS** — Styling and responsive layouts.
-- **PureUI-React** — Custom UI library components, including modal dialogs.
+- **React 19**
+- **Vite 8**
+- **JavaScript (ES6+)**
+- **CSS**
+- **ESLint**
+- **PureUI-React**
+
+### PureUI-React
+
+BusinessHub uses components from **PureUI-React**, a custom React UI component library developed as a separate portfolio project.
+
+PureUI-React is currently located alongside BusinessHub within the same portfolio directory and is imported directly from its source code.
+
+For example:
+
+```jsx
+import { Modal } from "../../../pureui-react/src/components/Modal/Modal.jsx";
+```
+
+Because of this local relationship, PureUI-React is not currently installed as an npm package dependency.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js
-- npm
+Make sure you have a recent version of Node.js and npm installed.
 
-### Installation
+### Project Setup
 
-1. Clone or download this repository.
+Clone or place the BusinessHub project within the same portfolio directory structure as the PureUI-React project.
 
-2. Open a terminal in the project directory.
+The projects are expected to have a structure similar to:
 
-3. Install the dependencies:
+```text
+Portfolio/
+├── business-hub/
+│   ├── src/
+│   ├── package.json
+│   └── ...
+│
+├── pureui-react/
+│   ├── src/
+│   └── ...
+│
+└── other-projects/
+```
 
-   ```bash
-   npm install
-   ```
+Navigate into the BusinessHub directory:
 
-4. Start the development server:
+```bash
+cd business-hub
+```
 
-   ```bash
-   npm run dev
-   ```
+Install the BusinessHub dependencies:
 
-5. Open the local URL displayed in your terminal.
+```bash
+npm install
+```
 
-### Production Build
+Start the development server:
 
-To create a production build:
+```bash
+npm run dev
+```
+
+Vite will provide a local development URL in the terminal.
+
+> **Important:** BusinessHub currently references PureUI-React using relative imports. If BusinessHub is moved or cloned independently from the portfolio directory, the PureUI-React project must also be available at the expected relative path, or those imports will need to be updated.
+
+## Available Scripts
+
+### Start the development server
+
+```bash
+npm run dev
+```
+
+### Build for production
 
 ```bash
 npm run build
 ```
 
-To preview the production build locally:
+### Preview the production build
 
 ```bash
 npm run preview
 ```
 
+### Run ESLint
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+The application uses a simple React architecture with application state managed at the `App.jsx` level.
+
+```text
+src/
+├── components/
+├── data/
+├── pages/
+├── App.jsx
+└── ...
+```
+
+The main application manages shared state such as:
+
+- Current page
+- Projects
+- Selected project
+- Tasks
+
+That state is passed to the relevant pages and components through props.
+
+Navigation is handled through application state rather than a routing library. This keeps the project intentionally lightweight and makes the navigation flow easier to understand.
+
+## State Management
+
+BusinessHub currently uses React's built-in `useState` for application state.
+
+For example, project and task collections are maintained in `App.jsx` and updated using standard JavaScript array methods such as:
+
+- `map()`
+- `filter()`
+
+This approach keeps the project simple while demonstrating fundamental React state-management concepts.
+
+## Data Persistence
+
+BusinessHub currently uses local React state and sample data.
+
+There is:
+
+- No backend
+- No database
+- No authentication system
+- No API
+- No persistent storage
+
+As a result, changes made while using the application are reset when the page is refreshed.
+
+This is intentional for the current portfolio scope.
+
 ## What I Learned
 
-Building BusinessHub provided practical experience with:
+Building BusinessHub provided practice with several React and JavaScript concepts:
 
-- Managing shared application state with React's `useState`.
-- Passing data and callbacks between components using props.
-- Implementing CRUD operations with array methods such as `map()` and `filter()`.
-- Building reusable forms and components.
-- Creating controlled form inputs and handling form submissions.
-- Using conditional rendering for modals, confirmation dialogs, and empty states.
-- Deriving report metrics from existing application data.
-- Keeping related pages synchronized through shared state.
+- Managing state with `useState`
+- Passing data and callbacks through props
+- Lifting state to a common parent component
+- Building reusable React components
+- Creating reusable forms for adding and editing data
+- Controlled form inputs
+- Form validation
+- Conditional rendering
+- CRUD operations with `map()` and `filter()`
+- Derived data and calculated metrics
+- Working with reusable UI components
+- Organizing a multi-page React application without adding unnecessary dependencies
 
 ## Project Scope
 
-BusinessHub is a portfolio project focused on core frontend functionality and maintainable React patterns.
+BusinessHub is intentionally a lightweight portfolio project rather than a production business-management platform.
 
-Application data is managed in local React state and initialized from sample data. Changes are not persisted after a page refresh.
+The goal was to demonstrate the ability to build an interactive React application while keeping the architecture understandable and avoiding unnecessary complexity.
 
-The project does not currently include a backend, database, authentication, or permanent data storage.
+Future production-oriented versions could introduce persistent data, authentication, APIs, and a backend.
 
 ## Future Improvements
 
-Potential improvements for a future iteration include:
+Possible future improvements include:
 
-- Persistent data storage.
-- Backend integration and authentication.
-- More comprehensive form validation.
-- Additional reporting and analytics.
-- Expanded application preferences.
+- Persistent data storage
+- Backend API
+- Authentication and user accounts
+- More advanced form validation
+- Additional reporting and analytics
+- User preferences
+- More comprehensive customer management
+- Production-grade error handling
+- Improved accessibility
+- Expanded responsive design
 
 ## Author
 
 **Marius Zanou**
 
-Built as part of my ongoing journey in frontend development and software engineering.
+BusinessHub is part of my portfolio of web development projects, built to demonstrate my progression with React, JavaScript, UI development, and application architecture.
