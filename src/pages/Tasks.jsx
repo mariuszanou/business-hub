@@ -58,7 +58,11 @@ export function Tasks({ taskList, setTaskList, projectList }) {
         </div>
       </div>
 
-      <button type="button" onClick={() => setIsFormOpen(true)}>
+      <button
+        type="button"
+        className="btn btn-primary btn-md"
+        onClick={() => setIsFormOpen(true)}
+      >
         Add Task
       </button>
 
@@ -91,10 +95,18 @@ export function Tasks({ taskList, setTaskList, projectList }) {
                   {task.priority} priority
                 </span>
 
-                <button type="button" onClick={() => handleEditTask(task)}>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => handleEditTask(task)}
+                >
                   Edit
                 </button>
-                <button type="button" onClick={() => handleDeleteTask(task)}>
+                <button
+                  type="button"
+                  className="btn btn-danger btn-sm"
+                  onClick={() => handleDeleteTask(task)}
+                >
                   Delete
                 </button>
               </div>
@@ -149,11 +161,19 @@ export function Tasks({ taskList, setTaskList, projectList }) {
             <p>This action cannot be undone.</p>
 
             <div className="task-form__actions">
-              <button type="button" onClick={() => setDeletingTask(null)}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-md"
+                onClick={() => setDeletingTask(null)}
+              >
                 Cancel
               </button>
 
-              <button type="button" onClick={confirmDeleteTask}>
+              <button
+                type="button"
+                className="btn btn-danger-solid btn-md"
+                onClick={confirmDeleteTask}
+              >
                 Delete Task
               </button>
             </div>

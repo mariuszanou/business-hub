@@ -97,11 +97,17 @@ export function TaskForm({ task, projects, onSubmit, onCancel }) {
       </div>
 
       <div className="task-form__actions">
-        <button type="button" onClick={onCancel}>
+        <button
+          type="button"
+          className="btn btn-secondary btn-md"
+          onClick={onCancel}
+        >
           Cancel
         </button>
 
-        <button type="submit">{task ? "Update Task" : "Add Task"}</button>
+        <button type="submit" className="btn btn-primary btn-md">
+          {task ? "Update Task" : "Add Task"}
+        </button>
       </div>
     </form>
   );

@@ -65,7 +65,9 @@ export function Settings() {
           </div>
 
           <div className="settings-form__actions">
-            <button type="submit">Save Changes</button>
+            <button type="submit" className="btn btn-primary btn-md">
+              Save Changes
+            </button>
 
             {saved && (
               <p className="settings-form__success" role="status">

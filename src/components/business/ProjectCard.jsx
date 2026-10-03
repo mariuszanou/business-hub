@@ -44,19 +44,31 @@ export function ProjectCard({ project, customer, onEdit, onDelete, onView }) {
       {(onView || onEdit || onDelete) && (
         <div className="project-card__actions">
           {onView && (
-            <button type="button" onClick={() => onView(project)}>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => onView(project)}
+            >
               View Details
             </button>
           )}
 
           {onEdit && (
-            <button type="button" onClick={() => onEdit(project)}>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => onEdit(project)}
+            >
               Edit
             </button>
           )}
 
           {onDelete && (
-            <button type="button" onClick={() => onDelete(project)}>
+            <button
+              type="button"
+              className="btn btn-danger btn-sm"
+              onClick={() => onDelete(project)}
+            >
               Delete
             </button>
           )}

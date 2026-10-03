@@ -6,7 +6,11 @@ export function ProjectDetails({ project, customer, taskList, onBack }) {
 
         <p>The project you're looking for could not be found.</p>
 
-        <button type="button" onClick={onBack}>
+        <button
+          type="button"
+          className="btn btn-secondary btn-md"
+          onClick={onBack}
+        >
           Back to Projects
         </button>
       </section>
@@ -19,7 +23,11 @@ export function ProjectDetails({ project, customer, taskList, onBack }) {
     <section className="project-details-page">
       <div className="project-details-page__header">
         <div>
-          <button type="button" onClick={onBack}>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={onBack}
+          >
             ← Back to Projects
           </button>
 

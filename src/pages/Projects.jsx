@@ -1,7 +1,6 @@
 import { useState } from "react";
 
 import { Modal } from "../../../pureui-react/src/components/Modal/Modal.jsx";
-// import { projects } from "../data/projects";
 import { customers } from "../data/customers";
 import { ProjectCard } from "../components/business/ProjectCard";
 import { ProjectForm } from "../components/business/ProjectForm";
@@ -9,7 +8,6 @@ import { ProjectForm } from "../components/business/ProjectForm";
 export function Projects({ projectList, setProjectList, onViewProject }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  // const [projectList, setProjectList] = useState(projects);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
   const [deletingProject, setDeletingProject] = useState(null);
@@ -84,7 +82,11 @@ export function Projects({ projectList, setProjectList, onViewProject }) {
         </div>
       </div>
 
-      <button type="button" onClick={() => setIsFormOpen(true)}>
+      <button
+        type="button"
+        className="btn btn-primary btn-md"
+        onClick={() => setIsFormOpen(true)}
+      >
         Add Project
       </button>
 
@@ -171,11 +173,19 @@ export function Projects({ projectList, setProjectList, onViewProject }) {
           </p>
 
           <div className="delete-confirmation__actions">
-            <button type="button" onClick={() => setDeletingProject(null)}>
+            <button
+              type="button"
+              className="btn btn-secondary btn-md"
+              onClick={() => setDeletingProject(null)}
+            >
               Cancel
             </button>
 
-            <button type="button" onClick={confirmDeleteProject}>
+            <button
+              type="button"
+              className="btn btn-danger-solid btn-md"
+              onClick={confirmDeleteProject}
+            >
               Delete
             </button>
           </div>

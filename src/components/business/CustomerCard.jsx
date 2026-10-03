@@ -23,11 +23,19 @@ export function CustomerCard({ customer, onEdit, onDelete }) {
         </a>
 
         <div className="customer-card__actions">
-          <button type="button" onClick={() => onEdit(customer)}>
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => onEdit(customer)}
+          >
             Edit
           </button>
 
-          <button type="button" onClick={() => onDelete(customer)}>
+          <button
+            type="button"
+            className="btn btn-danger btn-sm"
+            onClick={() => onDelete(customer)}
+          >
             Delete
           </button>
         </div>
